@@ -139,3 +139,19 @@ CACHES = {
 }
 
 
+# Celery settings (using Redis as broker)
+CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Adjust if Redis is remote
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'UTC'  # Or 'Africa/Lagos' for your location
+
+# For scheduling (beat)
+from celery.schedules import crontab
+CELERY_BEAT_SCHEDULE = {
+    'detect-anomalies': {
+        'task': 'ip_tracking.tasks.detect_anomalies',
+        'schedule': crontab(minute=0),  # Hourly, on the hour
+    },
+}
