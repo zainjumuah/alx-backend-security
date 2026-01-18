@@ -1,5 +1,5 @@
-from django.http import HttpResponse
-from .models import RequestLog # I'll define this model after this, chill
+from django.http import HttpResponse, HttpResponseForbidden # I almost forgot to import this last kid
+from .models import RequestLog, BlockedIP # I'll define this model after this, chill
 from django.utils.timezone import now
 
 class RequestLoggingMiddleware:
@@ -8,6 +8,9 @@ class RequestLoggingMiddleware:
     
     def __call__(self, request): #extract IP, (can do more but I'll get to this later)
         ip = request.META.get('REMOTE_ADDR')
+
+        if BlockedIP.objects.filter(ip_address=ip).exists():
+            return HttpResponseForbidden("Access denied(in the King of Zamunda's deeeeep voice): You are a thieeeeffffff. Shooooooo")
         path = request.path
         timestamp = now()
 
