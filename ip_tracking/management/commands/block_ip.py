@@ -11,5 +11,4 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING(f'IP {ip} is already blocked, dey go.'))
         else:
             BlockedIP.objects.create(ip_address=ip)
-            self.stdout.write(self.style.SUCCESS(f'Successfully blocked IP {ip}.')
-                              
+            self.stdout.write(self.style.SUCCESS(f'Successfully blocked IP {ip}.'))

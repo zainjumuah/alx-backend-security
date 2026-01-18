@@ -48,7 +48,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'ip_tracking.middleware.RequestLoggingMiddleware',
+    'django_ip_geolocation.middleware.IpGeolocationMiddleware', #I'm adding this before the logging & blocking middlewatre
+    'ip_tracking.middleware.RequestLoggingMiddleware', #yup, you guessed right...this is the logging middleware
 ]
 
 ROOT_URLCONF = 'alx_backend_security.urls'
@@ -122,3 +123,16 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+IP_GEOLOCATION_SETTINGS = {
+    'BACKEND': 'django_ip_geolocation.backends.IPGeolocationAPI',
+    'BACKEND_API_KEY': 'df7e8e2c7516910e86668e27be24cc73',
+    'ENABLE_COOKIE': False,  # No need for cookies
+    'USER_CONSENT_VALIDATOR': None,  # Assuming implicit consent for this tutorial
+}
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    }
+}

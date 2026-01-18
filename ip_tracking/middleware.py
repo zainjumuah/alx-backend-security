@@ -13,6 +13,7 @@ class RequestLoggingMiddleware:
             return HttpResponseForbidden("Access denied(in the King of Zamunda's deeeeep voice): You are a thieeeeffffff. Shooooooo")
         path = request.path
         timestamp = now()
+        geolocation = request.geolocation if hasattr(request, 'geolocation') else None
 
         RequestLog.objects.create(
             ip_address=ip,
