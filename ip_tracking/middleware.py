@@ -1,6 +1,8 @@
 from django.http import HttpResponse, HttpResponseForbidden # I almost forgot to import this last kid
 from .models import RequestLog, BlockedIP # I'll define this model after this, chill
 from django.utils.timezone import now
+from django_ip_geolocation import Geolocation
+from django.core.cache import cache
 
 class RequestLoggingMiddleware:
     def __init__(self, get_response):

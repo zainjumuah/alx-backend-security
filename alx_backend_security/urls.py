@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from ip_tracking.views import rate_limited_login
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('login/', rate_limited_login, name='login')
 ]
